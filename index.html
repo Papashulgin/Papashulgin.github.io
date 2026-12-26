@@ -15,8 +15,18 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-D2UNePYm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-N088yPYu.css">
+    <script type="module">
+const partCount = 9;
+const parts = await Promise.all(Array.from({ length: partCount }, (_, index) => fetch(`/assets/index-LlmqBKMg.js.gz.b64.${index}`, { cache: 'no-store' }).then((response) => { if (!response.ok) throw new Error(`Could not load Shinobi module part ${index}`); return response.text(); })));
+const compressed = Uint8Array.from(atob(parts.join('')), (char) => char.charCodeAt(0));
+const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const source = new TextDecoder().decode(await new Response(stream).arrayBuffer());
+const gameModule = document.createElement('script');
+gameModule.type = 'module';
+gameModule.textContent = source;
+document.head.appendChild(gameModule);
+</script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bpzmm1A2.css">
   </head>
   <body class="bg-[#111111] text-[#F3EFE6] antialiased overflow-hidden select-none">
     <div id="root"></div>
